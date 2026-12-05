@@ -308,6 +308,12 @@ CALCULATOR MODAL
 .lang-sw{font-family:'Anton',Impact,'Arial Narrow',Arial,sans-serif;font-size:11px;letter-spacing:.12em;color:#C9A84C;border:1px solid rgba(201,168,76,.4);border-radius:3px;padding:9px 9px;line-height:1;-webkit-tap-highlight-color:transparent}
 @media (max-width:430px){.nav{padding:0 12px}.nav-logo{gap:7px}.nav-cta{padding:10px 12px;font-size:12px}.lang-sw{padding:8px 7px}}
 @media (max-width:370px){.open-badge{display:none!important}}
+.blog-dd{position:relative}
+.blog-dd-btn{background:transparent;cursor:pointer;font-size:14px;padding:8px 10px}
+.blog-dd-menu{display:none;position:absolute;top:calc(100% + 10px);right:0;min-width:150px;background:#111110;border:1px solid rgba(201,168,76,.3);border-radius:3px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.blog-dd.open .blog-dd-menu{display:block}
+.blog-dd-menu a{display:block;padding:12px 14px;font-size:14px;color:#F0EBD8;border-radius:2px;white-space:nowrap}
+.blog-dd-menu a:hover{background:#1a1a16;color:#C9A84C}
 </style>
 
 <script type="application/ld+json">
@@ -391,6 +397,10 @@ CALCULATOR MODAL
     </span>
   </div>
   <div style="display:flex;align-items:center;gap:8px">
+  <div class="blog-dd" id="blogDd">
+    <button type="button" class="lang-sw blog-dd-btn" aria-label="მენიუ" aria-haspopup="true" aria-expanded="false">☰</button>
+    <div class="blog-dd-menu"><a href="/blog/">ბლოგები</a></div>
+  </div>
   <a href="en/" hreflang="en" lang="en" class="lang-sw" aria-label="English version">EN</a>
   <a href="calculator.html" class="nav-cta">
     ფასის გაგება
@@ -623,5 +633,13 @@ CALCULATOR MODAL
 </a>
 
 
+<script>
+(function(){
+  var d=document.getElementById('blogDd');if(!d)return;
+  var b=d.querySelector('button');
+  b.addEventListener('click',function(e){e.stopPropagation();var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+  document.addEventListener('click',function(e){if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});
+})();
+</script>
 </body>
 </html>
